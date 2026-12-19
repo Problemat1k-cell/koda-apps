@@ -1,0 +1,19 @@
+{
+  "name": "koda-music-apps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KODA Music Native Apps Builder (Android APK + iOS IPA + Windows EXE)",
+  "scripts": {
+    "cap:sync": "npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@tauri-apps/cli": "^2.2.0"
+  }
+}
