@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="koda_wave"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_wave"
+        android:shortcutShortLabel="@string/sc_wave_short"
+        android:shortcutLongLabel="@string/sc_wave_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.koda.music"
+            android:targetClass="com.koda.music.MainActivity">
+            <extra android:name="koda_shortcut" android:value="wave"/>
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="koda_likes"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_likes"
+        android:shortcutShortLabel="@string/sc_likes_short"
+        android:shortcutLongLabel="@string/sc_likes_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.koda.music"
+            android:targetClass="com.koda.music.MainActivity">
+            <extra android:name="koda_shortcut" android:value="likes"/>
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="koda_search"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_search"
+        android:shortcutShortLabel="@string/sc_search_short"
+        android:shortcutLongLabel="@string/sc_search_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.koda.music"
+            android:targetClass="com.koda.music.MainActivity">
+            <extra android:name="koda_shortcut" android:value="search"/>
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="koda_offline"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_offline"
+        android:shortcutShortLabel="@string/sc_offline_short"
+        android:shortcutLongLabel="@string/sc_offline_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.koda.music"
+            android:targetClass="com.koda.music.MainActivity">
+            <extra android:name="koda_shortcut" android:value="offline"/>
+        </intent>
+    </shortcut>
+</shortcuts>
