@@ -1,0 +1,28 @@
+{
+  "appId": "com.koda.music",
+  "appName": "KODA Music",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "server": {
+    "url": "https://koda-app-otv7.vercel.app",
+    "cleartext": false,
+    "allowNavigation": [
+      "koda-app-otv7.vercel.app",
+      "*.sslip.io",
+      "*.supabase.co",
+      "*.sndcdn.com",
+      "*.soundcloud.com",
+      "t.me"
+    ]
+  },
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "backgroundColor": "#000000",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "android": {
+    "backgroundColor": "#000000",
+    "allowMixedContent": true
+  }
+}
