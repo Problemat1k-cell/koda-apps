@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KODA Music</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    background: #000; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; box-sizing: border-box;
+  }
+  .wrap { padding: 24px; max-width: 320px; width: 100%; }
+  .mark {
+    width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 16px;
+    background: #141418; border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn {
+    margin-top: 14px; padding: 13px 22px; border-radius: 999px; border: none;
+    background: #C8FF2E; color: #000; font-size: 15px; font-weight: 700; cursor: pointer;
+    width: 100%;
+  }
+  .btn-sec {
+    margin-top: 10px; padding: 12px 22px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08);
+    color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="mark">
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+        <path d="M5 4H9.6V12.5L17.4 4H23L14.2 13.4L23.6 24H17.8L10.8 16L9.6 17.3V24H5V4Z" fill="#FFFFFF"/>
+        <circle cx="22.5" cy="6.2" r="2.7" fill="#C8FF2E"/>
+      </svg>
+    </div>
+    <h2 style="margin:0 0 8px;font-weight:800;">KODA Music</h2>
+    <p id="koda-boot-msg" style="margin:0 0 12px;color:rgba(255,255,255,0.62);font-size:14px;">Запуск приложения...</p>
+    <div id="koda-boot-actions" style="display:none;">
+      <button class="btn" onclick="openOfflineShell()">Открыть офлайн-режим</button>
+      <button class="btn-sec" onclick="window.location.href='https://koda-app-otv7.vercel.app/'">Повторить онлайн</button>
+    </div>
+  </div>
+  <script>
+    function openOfflineShell() {
+      try {
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.kodaOfflineLaunch) {
+          window.webkit.messageHandlers.kodaOfflineLaunch.postMessage('open');
+          return;
+        }
+      } catch (e) {}
+      try {
+        if (window.KodaAndroidMedia && typeof window.KodaAndroidMedia.openOfflineShell === 'function') {
+          window.KodaAndroidMedia.openOfflineShell();
+          return;
+        }
+      } catch (e) {}
+      window.location.replace('app_offline.html');
+    }
+
+    (function autoRoute() {
+      var hasIosBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.kodaOfflineLaunch);
+      var hasAndroidBridge = !!(window.KodaAndroidMedia && typeof window.KodaAndroidMedia.openOfflineShell === 'function');
+      if (hasIosBridge || hasAndroidBridge) {
+        document.getElementById('koda-boot-msg').textContent = 'Нет сети — запускаю офлайн-режим...';
+        setTimeout(openOfflineShell, 120);
+        setTimeout(function () { document.getElementById('koda-boot-actions').style.display = 'block'; }, 1600);
+        return;
+      }
+      if (navigator.onLine === false) {
+        document.getElementById('koda-boot-msg').textContent = 'Нет интернета — запускаю офлайн-режим...';
+        setTimeout(openOfflineShell, 120);
+        return;
+      }
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        document.getElementById('koda-boot-msg').textContent = 'Нет связи с сервером — открываю офлайн...';
+        openOfflineShell();
+      }, 1800);
+      fetch('https://koda-app-otv7.vercel.app/manifest.json?_t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' })
+        .then(function () {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          window.location.replace('https://koda-app-otv7.vercel.app/');
+        })
+        .catch(function () {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          document.getElementById('koda-boot-msg').textContent = 'Нет подключения — открываю офлайн...';
+          openOfflineShell();
+        });
+    })();
+  </script>
+</body>
+</html>

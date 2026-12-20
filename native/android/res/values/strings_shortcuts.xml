@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_wave_short">Моя волна</string>
+    <string name="sc_wave_long">Запустить Мою волну</string>
+    <string name="sc_likes_short">Мне нравится</string>
+    <string name="sc_likes_long">Открыть Мне нравится</string>
+    <string name="sc_search_short">Поиск</string>
+    <string name="sc_search_long">Поиск треков и артистов</string>
+    <string name="sc_offline_short">Скачанное</string>
+    <string name="sc_offline_long">Открыть скачанное</string>
+    <string name="koda_widget_desc">Плеер KODA Music</string>
+</resources>

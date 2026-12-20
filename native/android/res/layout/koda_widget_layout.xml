@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/koda_widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:id="@+id/widget_cover"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:background="@drawable/koda_widget_cover_bg"
+        android:scaleType="centerCrop"
+        android:src="@drawable/koda_splash_icon"
+        android:contentDescription="KODA Cover"/>
+
+    <LinearLayout
+        android:id="@+id/widget_meta"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingLeft="11dp"
+        android:paddingRight="6dp">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="KODA Music"
+            android:textColor="#FFFFFF"
+            android:textSize="14.5sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/widget_artist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Нажми, чтобы включить волну"
+            android:textColor="#A8EBEBF5"
+            android:textSize="12sp"/>
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/widget_btn_prev"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@android:color/transparent"
+        android:padding="6dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_koda_prev"
+        android:contentDescription="Назад"/>
+
+    <ImageButton
+        android:id="@+id/widget_btn_play"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginLeft="2dp"
+        android:layout_marginRight="2dp"
+        android:background="@drawable/koda_widget_play_bg"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_koda_play_dark"
+        android:contentDescription="Играть"/>
+
+    <ImageButton
+        android:id="@+id/widget_btn_next"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@android:color/transparent"
+        android:padding="6dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_koda_next"
+        android:contentDescription="Вперёд"/>
+
+    <ImageButton
+        android:id="@+id/widget_btn_like"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@android:color/transparent"
+        android:padding="6dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_koda_like_outline"
+        android:contentDescription="Нравится"/>
+</LinearLayout>
