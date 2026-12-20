@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KODA Music</title>
+<style>
+  body {
+    margin: 0; height: 100vh; background: #000; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 24px; box-sizing: border-box;
+  }
+  .btn {
+    margin-top: 14px; padding: 13px 24px; border-radius: 999px; border: none;
+    background: #C8FF2E; color: #000; font-size: 15px; font-weight: 700; cursor: pointer;
+    width: 100%; max-width: 280px;
+  }
+  .btn-sec {
+    margin-top: 10px; padding: 12px 24px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08);
+    color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+    width: 100%; max-width: 280px;
+  }
+</style>
+</head>
+<body>
+  <h2 style="margin:0 0 8px;font-weight:800;">KODA Music</h2>
+  <p style="margin:0 0 10px;color:rgba(255,255,255,0.62);font-size:14px;">Нет подключения к интернету</p>
+  <button class="btn" onclick="openOfflineShell()">Открыть офлайн-режим</button>
+  <button class="btn-sec" onclick="window.location.href='https://koda-app-otv7.vercel.app'">Повторить онлайн</button>
+  <script>
+    function openOfflineShell() {
+      try {
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.kodaOfflineLaunch) {
+          window.webkit.messageHandlers.kodaOfflineLaunch.postMessage('open');
+          return;
+        }
+      } catch (e) {}
+      window.location.href = 'app_offline.html';
+    }
+    setTimeout(openOfflineShell, 350);
+  </script>
+</body>
+</html>
